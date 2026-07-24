@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ireland Lake House — Big Bear Lake, California</title>
+<script src="https://js.stripe.com/v3/"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:   #f4eede;
+    --paper:   #fbf7ec;
+    --moss:    #4a5d3a;
+    --pine:    #2f4030;
+    --bark:    #6b4a32;
+    --rust:    #b35a2a;
+    --ember:   #8a3c1d;
+    --stone:   #a89782;
+    --ink:     #2a241c;
+    --gold:    #c99a3f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  *, *::before, *::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; overflow-x:hidden; width:100%; }
+  body { background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; font-weight:300; overflow-x:hidden; width:100%; max-width:100vw; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.2rem 3rem;
+    background:linear-gradient(to bottom, rgba(42,36,28,0.55) 0%, rgba(42,36,28,0.0) 100%);
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled { background:rgba(47,64,48,0.94); backdrop-filter:blur(8px); padding:0.8rem 3rem; }
+  .nav-logo { font-family:'Fraunces',serif; font-size:1.4rem; color:var(--cream); letter-spacing:0.03em; }
+  .nav-logo span { color:var(--gold); font-style:italic; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:#ffffff; text-shadow:0 1px 4px rgba(0,0,0,0.6); text-decoration:none; font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-book { background:var(--rust); color:white!important; padding:0.5rem 1.4rem!important; border-radius:2px; }
+  .nav-book:hover { background:var(--ember)!important; color:white!important; }
+
+  /* HERO */
+  .hero {
+    position:relative; height:100vh; min-height:600px;
+    display:flex; align-items:flex-end; justify-content:flex-start;
+    overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background-image:url('images/hero.jpg');
+    background-size:cover; background-position:center 55%;
+    transform:scale(1.05);
+    animation:heroZoom 12s ease-out forwards;
+  }
+  @keyframes heroZoom { from{transform:scale(1.05)} to{transform:scale(1.0)} }
+  .hero-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(42,36,28,0.85) 0%, rgba(42,36,28,0.2) 50%, transparent 100%);
+  }
+  .hero-content {
+    position:relative; z-index:2;
+    padding:0 4rem 4rem;
+    animation: fadeUp 1.2s 0.3s both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .hero-eyebrow { font-size:0.75rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+  .hero-title { font-family:'Fraunces',serif; font-weight:400; font-size:clamp(3rem,7vw,5.5rem); color:var(--cream); line-height:1.05; margin-bottom:1.2rem; }
+  .hero-title em { font-style:italic; color:var(--gold); font-weight:400; }
+  .hero-sub { color:rgba(244,238,222,0.85); font-size:1.05rem; max-width:520px; line-height:1.7; margin-bottom:2rem; }
+  .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:0.85rem 2rem; font-size:0.82rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; cursor:pointer; border:none; transition:all 0.25s; border-radius:2px; font-family:'Inter',sans-serif; font-weight:400; }
+  .btn-primary { background:var(--rust); color:white; }
+  .btn-primary:hover { background:var(--ember); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:white; border:1px solid rgba(255,255,255,0.5); }
+  .btn-outline:hover { border-color:white; background:rgba(255,255,255,0.1); }
+  .hero-scroll { position:absolute; bottom:2rem; right:3rem; z-index:2; display:flex; flex-direction:column; align-items:center; gap:0.5rem; color:rgba(255,255,255,0.5); font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; }
+  .scroll-line { width:1px; height:50px; background:rgba(255,255,255,0.3); animation:scrollPulse 2s infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+
+  /* SECTION BASE */
+  section { padding:6rem 0; }
+  .container { max-width:1200px; margin:0 auto; padding:0 3rem; }
+  .section-label { font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--rust); margin-bottom:1rem; }
+  .section-title { font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2rem,4vw,3rem); line-height:1.15; margin-bottom:1.5rem; color:var(--ink); }
+  .section-title em { font-style:italic; color:var(--moss); }
+  .divider { width:50px; height:2px; background:var(--gold); margin:1.5rem 0; }
+
+  /* INTRO */
+  .intro { background:var(--paper); }
+  .intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .intro-text p { color:#4a3e30; line-height:1.9; margin-bottom:1.2rem; font-size:1.02rem; }
+  .intro-image { position:relative; }
+  .intro-image img { width:100%; height:520px; object-fit:cover; border-radius:2px; }
+  .intro-badge {
+    position:absolute; bottom:-1.5rem; left:-1.5rem;
+    background:var(--moss); color:var(--cream);
+    padding:1.5rem; border-radius:2px;
+    font-family:'Fraunces',serif; font-size:1.1rem; text-align:center; line-height:1.4;
+  }
+  .intro-badge span { display:block; font-family:'Inter',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; margin-top:0.3rem; opacity:0.8; }
+  .amenities { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2rem; }
+  .amenity { display:flex; align-items:center; gap:0.6rem; font-size:0.88rem; color:#5a4d3c; }
+  .amenity-icon { width:28px; height:28px; background:var(--cream); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0; }
+
+  /* GALLERY */
+  .gallery { background:var(--cream); }
+  .gallery-header { text-align:center; margin-bottom:3rem; }
+  .photo-grid {
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    grid-template-rows:auto;
+    gap:0.75rem;
+  }
+  .photo-item { overflow:hidden; border-radius:2px; }
+  .photo-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; display:block; }
+  .photo-item:hover img { transform:scale(1.04); }
+  .p1 { grid-column:1/6; grid-row:1/3; height:420px; }
+  .p2 { grid-column:6/9; grid-row:1/2; height:200px; }
+  .p3 { grid-column:9/13; grid-row:1/2; height:200px; }
+  .p4 { grid-column:6/9; grid-row:2/3; height:200px; }
+  .p5 { grid-column:9/13; grid-row:2/3; height:200px; }
+  .p6 { grid-column:1/5; grid-row:3/4; height:280px; }
+  .p7 { grid-column:5/9; grid-row:3/4; height:280px; }
+  .p8 { grid-column:9/13; grid-row:3/4; height:280px; }
+
+  /* BOOKING SECTION */
+  .booking { background:var(--paper); }
+  .booking-header { text-align:center; margin-bottom:3rem; }
+
+  /* AMENITIES CALLOUT ROW */
+  .amenities-callout {
+    background:var(--cream);
+    padding:2rem 2.5rem;
+    border-radius:2px;
+    margin-bottom:3rem;
+    border-left:3px solid var(--gold);
+  }
+  .amenities-callout-title {
+    font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--rust); margin-bottom:1.2rem;
+  }
+  .amenities-callout-grid {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1.2rem 1.5rem;
+  }
+  .callout-item {
+    display:flex; align-items:center; gap:0.7rem;
+    font-size:0.88rem; color:#4a3e30;
+  }
+  .callout-icon {
+    width:22px; height:22px; flex-shrink:0;
+    color:var(--moss); font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .booking-panel { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+
+  .listing-info { }
+  .listing-title { font-family:'Fraunces',serif; font-weight:400; font-size:1.8rem; margin-bottom:0.5rem; }
+  .listing-price {
+    display:inline-flex; align-items:baseline; gap:0.3rem;
+    font-family:'Fraunces',serif; font-size:2.2rem; color:var(--rust);
+    margin:1rem 0;
+  }
+  .listing-price sub { font-family:'Inter',sans-serif; font-size:0.9rem; color:#8a7a68; }
+  .listing-desc { color:#5a4d3c; line-height:1.8; margin-bottom:1.5rem; }
+  .listing-features { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+  .listing-features li { display:flex; align-items:center; gap:0.8rem; font-size:0.92rem; color:#4a3e30; }
+  .listing-features li::before { content:"—"; color:var(--gold); }
+  .listing-img { width:100%; height:320px; object-fit:cover; border-radius:2px; margin-bottom:1rem; }
+
+  /* BOOKING FORM */
+  .booking-form { background:var(--cream); padding:2.5rem; border-radius:2px; height:fit-content; }
+  .form-title { font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; margin-bottom:1.5rem; }
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label { display:block; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#6a5a48; margin-bottom:0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width:100%; padding:0.8rem 1rem;
+    background:white; border:1px solid #d8cdb8; border-radius:2px;
+    font-family:'Inter',sans-serif; font-size:0.95rem; color:var(--ink);
+    transition:border 0.2s; outline:none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--rust); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-note { font-size:0.8rem; color:#8a7a68; margin-top:0.8rem; line-height:1.6; }
+
+  .price-box {
+    background:white; padding:1.2rem; border-radius:2px; margin:1rem 0;
+    display:flex; flex-direction:column; gap:0.5rem;
+  }
+  .price-row { display:flex; justify-content:space-between; font-size:0.9rem; color:#4a3e30; }
+  .price-row.total { border-top:1px solid #e0d5c0; padding-top:0.6rem; margin-top:0.3rem; font-family:'Fraunces',serif; font-size:1.2rem; color:var(--rust); }
+  .price-row.deposit { color:var(--moss); font-weight:500; }
+
+  .availability-note {
+    background:var(--paper); border:1px solid var(--cream); border-radius:2px;
+    padding:1rem 1.2rem; margin-bottom:1.5rem;
+    font-size:0.85rem; color:#6a5a48; display:flex; gap:0.8rem; align-items:flex-start;
+  }
+
+  /* FEATURES STRIP */
+  .features-strip { background:var(--moss); color:var(--cream); padding:3rem 0; }
+  .features-strip-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;
+    max-width:1100px; margin:0 auto; padding:0 3rem;
+  }
+  .feature-card { text-align:center; }
+  .feature-icon {
+    width:48px; height:48px; margin:0 auto 1rem;
+    border:1px solid var(--gold); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem; color:var(--gold);
+  }
+  .feature-title { font-family:'Fraunces',serif; font-size:1.05rem; margin-bottom:0.4rem; }
+  .feature-desc { font-size:0.85rem; opacity:0.8; line-height:1.6; }
+
+  /* LOCATION */
+  .location { background:var(--cream); }
+  .location-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  .location-aerial {
+    width:100%; height:440px; border-radius:2px;
+    overflow:hidden; position:relative;
+  }
+  .location-aerial img {
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .location-aerial-caption {
+    position:absolute; bottom:1rem; left:1rem;
+    background:rgba(47,64,48,0.88); backdrop-filter:blur(6px);
+    color:var(--cream); padding:0.6rem 1rem; border-radius:2px;
+    font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+    border-left:2px solid var(--gold);
+  }
+  .location p { color:#4a3e30; line-height:1.8; margin-bottom:1rem; }
+  .location-detail { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.2rem; }
+  .location-icon { font-size:1.2rem; margin-top:0.1rem; }
+  .location-detail-text strong { display:block; font-size:0.8rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--rust); margin-bottom:0.2rem; }
+  .location-detail-text span { color:#4a3e30; font-size:0.95rem; }
+
+  /* FOOTER */
+  footer { background:var(--pine); color:rgba(244,238,222,0.7); padding:3rem; text-align:center; }
+  footer h3 { font-family:'Fraunces',serif; color:var(--cream); font-size:1.4rem; margin-bottom:0.3rem; }
+  .footer-est {
+    color:var(--gold); font-family:'Fraunces',serif; font-style:italic;
+    font-size:0.9rem; letter-spacing:0.08em; margin-bottom:1rem;
+  }
+  footer p { font-size:0.85rem; line-height:1.8; }
+  footer a { color:var(--gold); text-decoration:none; }
+
+  /* FAQ */
+  .faq { background:var(--paper); }
+  .faq-header { text-align:center; margin-bottom:3rem; }
+  .faq-container { max-width:800px; margin:0 auto; }
+  .faq-item { border-bottom:1px solid #ddd0b8; }
+  .faq-q {
+    width:100%; background:none; border:none; text-align:left;
+    padding:1.4rem 0; cursor:pointer;
+    font-family:'Fraunces',serif; font-size:1.05rem; color:var(--ink);
+    display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  }
+  .faq-q:hover { color:var(--rust); }
+  .faq-icon { font-size:1.4rem; color:var(--rust); flex-shrink:0; transition:transform 0.3s; }
+  .faq-q.open .faq-icon { transform:rotate(45deg); }
+  .faq-a { display:none; padding-bottom:1.4rem; }
+  .faq-a p { color:#4a3e30; line-height:1.9; font-size:0.97rem; }
+
+  .success-msg { display:none; background:#e8f0d9; border:1px solid #c8d8a9; padding:1.5rem; border-radius:2px; text-align:center; color:var(--moss); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display:none; flex-direction:column; gap:5px; cursor:pointer;
+    padding:4px; background:none; border:none; z-index:200;
+  }
+  .hamburger span {
+    display:block; width:26px; height:2px; background:white;
+    border-radius:2px; transition:all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity:0; }
+  .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display:none; position:fixed; inset:0;
+    background:rgba(47,64,48,0.98); z-index:150;
+    flex-direction:column; align-items:center; justify-content:center;
+    gap:2.5rem;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    color:rgba(244,238,222,0.9); text-decoration:none;
+    font-size:1.3rem; font-family:'Fraunces',serif;
+    letter-spacing:0.03em; transition:color 0.2s;
+  }
+  .mobile-menu a:hover { color:var(--gold); }
+  .mobile-menu .mob-book {
+    background:var(--rust); color:white!important;
+    padding:0.8rem 2.5rem; border-radius:2px;
+    font-family:'Inter',sans-serif; font-size:0.85rem;
+    letter-spacing:0.15em; text-transform:uppercase;
+    margin-top:1rem;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .intro-grid, .booking-panel, .location-grid { grid-template-columns:1fr; gap:2.5rem; }
+    .hero-content { padding:0 2rem 3rem; }
+    nav { padding:1rem 1.5rem; }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .container { padding:0 1.5rem; }
+    .intro-badge { display:none; }
+    .photo-grid { grid-template-columns:1fr 1fr; }
+    .p1,.p2,.p3,.p4,.p5,.p6,.p7,.p8 { grid-column:auto; grid-row:auto; height:200px; }
+    .amenities { grid-template-columns:1fr 1fr; }
+    .amenities-callout-grid { grid-template-columns:1fr 1fr; }
+    .features-strip-grid { grid-template-columns:1fr 1fr; gap:2rem 1rem; }
+    section { padding:4rem 0; }
+    .section-title { font-size:clamp(1.6rem,4vw,2.5rem); }
+  }
+
+  @media(max-width:600px) {
+    nav { padding:0.9rem 1.2rem; }
+    .nav-logo { font-size:1.1rem; }
+    .hero { min-height:100svh; }
+    .hero-content { padding:0 1.5rem 3.5rem; }
+    .hero-title { font-size:2.6rem; line-height:1.08; }
+    .hero-eyebrow { font-size:0.68rem; margin-bottom:0.7rem; }
+    .hero-sub { font-size:0.92rem; margin-bottom:1.5rem; }
+    .hero-ctas { flex-direction:column; gap:0.75rem; }
+    .hero-ctas .btn { text-align:center; width:100%; padding:1rem; font-size:0.8rem; }
+    .hero-scroll { display:none; }
+    section { padding:3rem 0; }
+    .container { padding:0 1.2rem; }
+    .section-title { font-size:1.8rem; }
+    .section-label { font-size:0.68rem; }
+    .divider { margin:1rem 0; }
+    .intro-grid { grid-template-columns:1fr; gap:2rem; }
+    .intro-image img { height:280px; }
+    .amenities { grid-template-columns:1fr 1fr; gap:0.6rem; }
+    .amenity { font-size:0.82rem; }
+    .amenity-icon { width:24px; height:24px; font-size:0.8rem; }
+    .amenities-callout { padding:1.5rem 1.2rem; }
+    .amenities-callout-grid { grid-template-columns:1fr 1fr; gap:0.9rem 1rem; }
+    .callout-item { font-size:0.82rem; }
+    .photo-grid { grid-template-columns:1fr; gap:0.5rem; }
+    .p1,.p2,.p3,.p4,.p5,.p6,.p7,.p8 { height:220px; }
+    .form-row { grid-template-columns:1fr; }
+    .booking-form { padding:1.5rem 1.2rem; }
+    .listing-img { height:220px; }
+    .listing-price { font-size:1.8rem; }
+    .features-strip-grid { grid-template-columns:1fr 1fr; padding:0 1.5rem; }
+    .location-grid { grid-template-columns:1fr; gap:2rem; }
+    .location-aerial { height:280px; }
+    footer { padding:2rem 1.2rem; }
+    footer h3 { font-size:1.2rem; }
+    .btn { padding:0.8rem 1.5rem; font-size:0.78rem; }
+    html, body { width:100%; overflow-x:hidden; }
+    .container { width:100%; max-width:100%; padding:0 1.2rem; }
+    section { width:100%; overflow-x:hidden; }
+    img { max-width:100%; height:auto; }
+  }
+
+  @media(max-width:400px) {
+    .hero-title { font-size:2.1rem; }
+    .amenities { grid-template-columns:1fr; }
+    .amenities-callout-grid { grid-template-columns:1fr; }
+    .features-strip-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">The Ireland <span>Lake House</span></div>
+  <ul class="nav-links">
+    <li><a href="#cabin">The Cabin</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#book" class="nav-book">Book</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#cabin">The Cabin</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#location">Location</a>
+  <a href="#faq">FAQ</a>
+  <a href="#book" class="mob-book">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Big Bear Lake · California</div>
+    <h1 class="hero-title">The Ireland<br><em>Lake House</em></h1>
+    <p class="hero-sub">A classic A-frame, thoughtfully restored in 2024. Two bedrooms tucked into the pines, a private spa under the stars, and a steam shower to thaw out after the mountain. Dogs welcome.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-primary">Reserve Your Stay</a>
+      <a href="#cabin" class="btn btn-outline">Explore the Cabin</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO / CABIN -->
+<section class="intro" id="cabin">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <div class="section-label">The Cabin</div>
+        <h2 class="section-title">A classic <em>A-frame</em>, thoughtfully restored for the way we stay now.</h2>
+        <div class="divider"></div>
+        <p>The Ireland Lake House is a distinctive A-frame cabin — all soaring cedar walls, black trim, and a two-story wall of windows that fills the space with sunrise and sunset light. The silhouette is pure Big Bear, the kind of cabin that has always belonged here. The rest was rebuilt from the studs up in 2024.</p>
+        <p>Inside, white shiplap walls and exposed wood beams meet mid-century furnishings, a stone-hearth wood-burning fireplace, and a full kitchen with gas range, espresso machine, and everything else you need for a real stay. Two bedrooms sleep four — a king primary and a second room with two twin beds and a proper desk for anyone working from the mountain.</p>
+        <p>Outside, a wraparound deck overlooks the pines, the fenced yard gives your dog the run of the place, and the private spa sits steps from the door — the best seat in the house when snow is falling.</p>
+
+        <div class="amenities">
+          <div class="amenity"><span class="amenity-icon">🛏</span> 2 Bedrooms</div>
+          <div class="amenity"><span class="amenity-icon">🛁</span> 1 Bathroom</div>
+          <div class="amenity"><span class="amenity-icon">🐕</span> Dog-friendly</div>
+          <div class="amenity"><span class="amenity-icon">🌲</span> Fenced yard</div>
+          <div class="amenity"><span class="amenity-icon">♨</span> Private spa</div>
+          <div class="amenity"><span class="amenity-icon">💨</span> Steam shower</div>
+          <div class="amenity"><span class="amenity-icon">🔥</span> Wood-burning fireplace</div>
+          <div class="amenity"><span class="amenity-icon">☕</span> Espresso machine</div>
+          <div class="amenity"><span class="amenity-icon">🧺</span> Washer &amp; dryer</div>
+        </div>
+      </div>
+      <div class="intro-image">
+        <img src="images/master-bedroom-beams.jpg" alt="Master bedroom with exposed A-frame beams">
+        <div class="intro-badge">
+          Sleeps 4
+          <span>A-Frame · Est. 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section class="features-strip">
+  <div class="features-strip-grid">
+    <div class="feature-card">
+      <div class="feature-icon">△</div>
+      <div class="feature-title">Iconic A-Frame</div>
+      <div class="feature-desc">A classic Big Bear silhouette with soaring cedar walls and dramatic windows.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">♨</div>
+      <div class="feature-title">Spa Under the Pines</div>
+      <div class="feature-desc">Unwind in the private hot tub set against the forest.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💨</div>
+      <div class="feature-title">Steam Shower</div>
+      <div class="feature-desc">A spa-grade steam room in the bathroom — rare in any cabin.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🐾</div>
+      <div class="feature-title">Dog-Friendly</div>
+      <div class="feature-desc">Fully fenced yard so your best friend can roam safely.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <div class="section-label">Look Around</div>
+      <h2 class="section-title">Every corner <em>tells a story</em></h2>
+      <div class="divider" style="margin:1.5rem auto"></div>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-item p1"><img src="images/living-room.jpg" alt="Living room with stone fireplace and French doors"></div>
+      <div class="photo-item p2"><img src="images/spa-main.jpg" alt="Private spa at dusk"></div>
+      <div class="photo-item p3"><img src="images/master-bedroom.jpg" alt="Master bedroom with A-frame beams"></div>
+      <div class="photo-item p4"><img src="images/steam-shower.jpg" alt="Steam shower with digital temperature control"></div>
+      <div class="photo-item p5"><img src="images/fireplace.jpg" alt="Stone wood-burning fireplace"></div>
+      <div class="photo-item p6"><img src="images/kitchen.jpg" alt="Full kitchen with gas range and stainless appliances"></div>
+      <div class="photo-item p7"><img src="images/bathroom.jpg" alt="Bathroom with mid-century vanity and brass fixtures"></div>
+      <div class="photo-item p8"><img src="images/outdoor-dining.jpg" alt="Outdoor dining on the wraparound deck at dusk"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="container">
+    <div class="booking-header">
+      <div class="section-label">Reserve</div>
+      <h2 class="section-title">Book your <em>lakeside retreat</em></h2>
+      <div class="divider" style="margin:1.5rem auto"></div>
+    </div>
+
+    <!-- AMENITIES CALLOUT ROW -->
+    <div class="amenities-callout">
+      <div class="amenities-callout-title">What's Included</div>
+      <div class="amenities-callout-grid">
+        <div class="callout-item"><span class="callout-icon">♨</span> Private outdoor spa</div>
+        <div class="callout-item"><span class="callout-icon">💨</span> Steam shower</div>
+        <div class="callout-item"><span class="callout-icon">🔥</span> Wood-burning fireplace</div>
+        <div class="callout-item"><span class="callout-icon">🌲</span> Fully fenced yard</div>
+        <div class="callout-item"><span class="callout-icon">🐕</span> Dogs welcome</div>
+        <div class="callout-item"><span class="callout-icon">🍳</span> Full kitchen, gas range</div>
+        <div class="callout-item"><span class="callout-icon">☕</span> Espresso &amp; drip coffee</div>
+        <div class="callout-item"><span class="callout-icon">🧺</span> Washer &amp; dryer</div>
+        <div class="callout-item"><span class="callout-icon">📶</span> Fast WiFi</div>
+        <div class="callout-item"><span class="callout-icon">📺</span> Smart TV</div>
+        <div class="callout-item"><span class="callout-icon">💻</span> Desk workspace</div>
+        <div class="callout-item"><span class="callout-icon">🅿</span> Driveway parking</div>
+      </div>
+    </div>
+
+    <div class="booking-panel">
+      <!-- Listing info -->
+      <div class="listing-info">
+        <img src="images/exterior-sign.jpg" alt="The Ireland Lake House exterior with sign" class="listing-img">
+        <h3 class="listing-title">The Ireland Lake House</h3>
+        <div class="listing-price">$395<sub> / night</sub></div>
+        <p class="listing-desc">A distinctive A-frame cabin in Big Bear Lake, thoughtfully restored in 2024. Two bedrooms sleep 4, dog-friendly, with a private spa and steam shower.</p>
+        <ul class="listing-features">
+          <li>A-frame architecture with soaring windows</li>
+          <li>Two bedrooms, sleeps 4 (king + two twins)</li>
+          <li>Fenced yard — dogs welcome (max 2, $50/pet)</li>
+          <li>Private outdoor spa</li>
+          <li>In-bathroom steam shower</li>
+          <li>Stone wood-burning fireplace</li>
+          <li>Full kitchen · washer &amp; dryer</li>
+          <li>2-night minimum stay</li>
+        </ul>
+      </div>
+
+      <!-- Booking form -->
+      <div class="booking-form">
+        <h3 class="form-title">Request Your Dates</h3>
+
+        <div class="availability-note">
+          <span>ℹ</span>
+          <span>Calendar synced with Airbnb. Dates shown as available reflect current Airbnb availability. For the most accurate real-time availability, view the Airbnb listing.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in</label>
+            <input type="date" id="cabin-checkin" onchange="calcTotal()">
+          </div>
+          <div class="form-group">
+            <label>Check-out</label>
+            <input type="date" id="cabin-checkout" onchange="calcTotal()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Guests</label>
+          <select id="cabin-guests">
+            <option>1 guest</option>
+            <option selected>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Dogs</label>
+          <select id="cabin-dogs">
+            <option value="0">No dogs</option>
+            <option value="1">1 dog (+$50)</option>
+            <option value="2">2 dogs (+$100)</option>
+          </select>
+        </div>
+
+        <div id="cabin-no-dates" class="form-note" style="padding:0.8rem 0;">
+          Select your dates above to see pricing.
+        </div>
+
+        <div id="cabin-price-box" class="price-box" style="display:none;">
+          <div class="price-row">
+            <span id="cabin-nights-label">—</span>
+            <span id="cabin-subtotal">—</span>
+          </div>
+          <div class="price-row" id="cabin-pet-row" style="display:none;">
+            <span id="cabin-pet-label">Pet fee</span>
+            <span id="cabin-pet-fee">—</span>
+          </div>
+          <div class="price-row total">
+            <span>Total</span>
+            <span id="cabin-total">—</span>
+          </div>
+          <div class="price-row deposit">
+            <span>Deposit today (50%)</span>
+            <span id="cabin-deposit">—</span>
+          </div>
+          <div class="form-note" style="margin-top:0.2rem;">
+            Balance due <strong id="cabin-balance-date">—</strong>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" placeholder="Jane" name="first_name">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" placeholder="Smith" name="last_name">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com" name="email">
+        </div>
+
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="tel" placeholder="(555) 555-5555" name="phone">
+        </div>
+
+        <div class="form-group">
+          <label>Anything we should know?</label>
+          <textarea rows="3" placeholder="Arriving late? Traveling with pups? Let us know." name="message"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%" onclick="submitBooking()">Reserve Now</button>
+
+        <p class="form-note">A 50% deposit confirms your reservation. The remaining balance is due 14 days before check-in. Free cancellation up to 30 days before arrival.</p>
+      </div>
+
+      <div id="cabin-success" class="success-msg" style="grid-column:1/-1;">
+        <strong>Thank you!</strong><br>
+        Your booking request has been received. We'll be in touch within 24 hours to confirm.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div>
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">Tucked into the pines, <em>minutes from the lake</em>.</h2>
+        <div class="divider"></div>
+        <p>The Ireland Lake House sits on a quiet street in Big Bear Lake, just a short drive from the village, the marina, and both Bear Mountain and Snow Summit for skiing in winter.</p>
+
+        <div class="location-detail">
+          <div class="location-icon">📍</div>
+          <div class="location-detail-text">
+            <strong>Address</strong>
+            <span>Big Bear Lake, California<br><em style="opacity:0.7; font-size:0.85rem;">Exact address shared after booking</em></span>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-icon">🏔</div>
+          <div class="location-detail-text">
+            <strong>Nearby</strong>
+            <span>5 min to Big Bear Village · 10 min to the lake &amp; marina · 15 min to the slopes</span>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-icon">🕐</div>
+          <div class="location-detail-text">
+            <strong>Check-in / Check-out</strong>
+            <span>Check-in 4:00 PM · Check-out 11:00 AM</span>
+          </div>
+        </div>
+      </div>
+      <div class="location-aerial">
+        <img src="images/aerial-lake.jpg" alt="Aerial view of Big Bear Lake with the cabin's location">
+        <div class="location-aerial-caption">Big Bear Lake &amp; Marina — just minutes away</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-header">
+      <div class="section-label">Good to Know</div>
+      <h2 class="section-title">Frequently <em>asked</em></h2>
+      <div class="divider" style="margin:1.5rem auto"></div>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-q">Is the cabin really dog-friendly?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Absolutely — it's one of the reasons guests love it. The yard is fully fenced, and we welcome up to 2 dogs for a $50/pet cleaning fee. Please no dogs on the furniture, and clean up after them in the yard.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How does the spa work?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>The hot tub is heated year-round and ready to use on arrival. We'll include a short how-to on temperature and cover care in your check-in packet. Please rinse off before using to keep the water clean.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Tell me about the steam shower.<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>It's a fully enclosed steam shower with a Delta digital control — push a button, wait 2–3 minutes, and the room fills with steam. Perfect after a cold day outside. Shampoo, conditioner, and body wash are stocked in the built-in niche.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What about the fireplace — is firewood provided?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>The cabin has a stone wood-burning fireplace with a stove insert — it's wonderful on a cold night. Please note that <strong>firewood is not provided</strong>, so guests should bring their own or pick some up in town. There are several spots along the main road selling bundles of firewood and kindling.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a washer and dryer?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes — a stacked LG washer/dryer is available for guest use. Please note that <strong>laundry detergent is not provided</strong>, so please bring your own if you plan to do laundry during your stay.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there snow / chain season info?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Big Bear is at ~6,750 ft elevation and snow is common from November through March. Check CalTrans before driving up in winter — chains are sometimes required on Highway 18 or 330. An AWD or 4WD vehicle is strongly recommended December–February.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's your cancellation policy?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Full refund if cancelled 30+ days before check-in. Cancellations 14–30 days out receive a 50% refund. Within 14 days, the reservation is non-refundable — though we're happy to help you reschedule when possible.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a minimum stay?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes — 2 nights minimum year-round, and 3 nights minimum on holiday weekends.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3>The Ireland Lake House</h3>
+  <div class="footer-est">Est. 2024</div>
+  <p style="margin:0.3rem 0 1rem">Big Bear Lake, California &nbsp;·&nbsp; <span style="color:var(--gold);">HELLO@IRELANDLAKEHOUSE.COM</span></p>
+  <p style="font-size:0.78rem;opacity:0.5">© 2026 The Ireland Lake House · All rights reserved</p>
+</footer>
+
+<script>
+// ── NAV scroll effect ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ── Hamburger menu ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}));
+
+// ── FAQ accordion ──
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling;
+    const isOpen = q.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(x => x.classList.remove('open'));
+    document.querySelectorAll('.faq-a').forEach(x => x.style.display = 'none');
+    if (!isOpen) {
+      q.classList.add('open');
+      a.style.display = 'block';
+    }
+  });
+});
+
+// ── Date constraints ──
+const today = new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type=date]').forEach(i => i.min = today);
+
+// ── Calendar availability (Airbnb iCal sync) ──
+let blockedRanges = [];
+
+async function loadAirbnbCalendar() {
+  try {
+    const res = await fetch('/.netlify/functions/get-airbnb-calendar');
+    if (!res.ok) return;
+    const data = await res.json();
+    blockedRanges = data.blocked || [];
+  } catch(e) {
+    console.warn('Could not load Airbnb calendar:', e.message);
+  }
+}
+
+function isBlocked(dateStr) {
+  return blockedRanges.some(range => {
+    return dateStr >= range.start && dateStr < range.end;
+  });
+}
+
+function validateDatesAvailable(checkin, checkout) {
+  if (!checkin || !checkout || blockedRanges.length === 0) return true;
+  const start = new Date(checkin + 'T00:00:00');
+  const end = new Date(checkout + 'T00:00:00');
+  for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+    if (isBlocked(d.toISOString().split('T')[0])) return false;
+  }
+  return true;
+}
+
+function showCalendarNote(msg) {
+  const note = document.querySelector('.availability-note span:last-child');
+  if (note) {
+    note.textContent = msg;
+    note.style.color = '#c0392b';
+  }
+}
+
+function resetCalendarNote() {
+  const note = document.querySelector('.availability-note span:last-child');
+  if (note) {
+    note.style.color = '';
+    note.textContent = 'Calendar synced with Airbnb. Dates shown as available reflect current Airbnb availability. For the most accurate real-time availability, view the Airbnb listing.';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadAirbnbCalendar();
+  const ci = document.getElementById('cabin-checkin');
+  const co = document.getElementById('cabin-checkout');
+  if (ci) ci.addEventListener('change', function() {
+    if (isBlocked(this.value)) {
+      showCalendarNote('⚠ That check-in date is already booked. Please choose another.');
+      this.value = '';
+    } else resetCalendarNote();
+  });
+  if (co) co.addEventListener('change', function() {
+    const ciVal = document.getElementById('cabin-checkin').value;
+    if (!validateDatesAvailable(ciVal, this.value)) {
+      showCalendarNote('⚠ One or more nights in that range are already booked. Please adjust your dates.');
+      this.value = '';
+    } else resetCalendarNote();
+  });
+});
+
+// ── Pricing ──
+const NIGHTLY = 395;
+const PET_FEE = 50;
+
+function calcTotal() {
+  const ci = document.getElementById('cabin-checkin').value;
+  const co = document.getElementById('cabin-checkout').value;
+  const dogs = parseInt(document.getElementById('cabin-dogs').value) || 0;
+
+  if (ci && co) {
+    const nights = Math.round((new Date(co) - new Date(ci)) / (1000*60*60*24));
+    if (nights > 0) {
+      const subtotal = nights * NIGHTLY;
+      const petFee = dogs * PET_FEE;
+      const total = subtotal + petFee;
+      const deposit = Math.round(total * 0.5);
+
+      const checkinDate = new Date(ci + 'T00:00:00');
+      const balanceDue = new Date(checkinDate);
+      balanceDue.setDate(balanceDue.getDate() - 14);
+      const balanceStr = balanceDue.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+      document.getElementById('cabin-nights-label').textContent = nights + ' night' + (nights>1?'s':'') + ' × $' + NIGHTLY;
+      document.getElementById('cabin-subtotal').textContent = '$' + subtotal.toLocaleString();
+
+      const petRow = document.getElementById('cabin-pet-row');
+      if (dogs > 0) {
+        petRow.style.display = 'flex';
+        document.getElementById('cabin-pet-label').textContent = dogs + ' dog' + (dogs>1?'s':'') + ' × $' + PET_FEE;
+        document.getElementById('cabin-pet-fee').textContent = '$' + petFee.toLocaleString();
+      } else {
+        petRow.style.display = 'none';
+      }
+
+      document.getElementById('cabin-total').textContent = '$' + total.toLocaleString();
+      document.getElementById('cabin-deposit').textContent = '$' + deposit.toLocaleString();
+      document.getElementById('cabin-balance-date').textContent = balanceStr;
+      document.getElementById('cabin-price-box').style.display = 'flex';
+      document.getElementById('cabin-no-dates').style.display = 'none';
+    }
+  } else {
+    document.getElementById('cabin-price-box').style.display = 'none';
+    document.getElementById('cabin-no-dates').style.display = 'block';
+  }
+}
+
+document.getElementById('cabin-dogs').addEventListener('change', calcTotal);
+
+// ── Stripe ──
+const STRIPE_PUBLIC_KEY = 'pk_live_REPLACE_ME';
+const stripe = Stripe(STRIPE_PUBLIC_KEY);
+
+async function initStripePayment(amount, bookingData) {
+  try {
+    const res = await fetch('/.netlify/functions/create-checkout-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: parseInt(amount) * 100,
+        booking: bookingData
+      })
+    });
+    const session = await res.json();
+    if (session.id) {
+      await stripe.redirectToCheckout({ sessionId: session.id });
+    } else {
+      alert('Could not start payment. Please try again or contact us directly.');
+    }
+  } catch(e) {
+    alert('Payment error. Please try again or contact us directly.');
+    console.error(e);
+  }
+}
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/REPLACE_ME';
+
+async function submitBooking() {
+  const form = document.querySelector('.booking-form');
+  const successMsg = document.getElementById('cabin-success');
+
+  const ci = document.getElementById('cabin-checkin').value;
+  const co = document.getElementById('cabin-checkout').value;
+
+  if (!ci || !co) {
+    alert('Please select your check-in and check-out dates.');
+    return;
+  }
+  if (!validateDatesAvailable(ci, co)) {
+    showCalendarNote('⚠ Those dates include nights already booked on Airbnb. Please choose different dates.');
+    return;
+  }
+
+  const inputs = form.querySelectorAll('input[type=text], input[type=email], input[type=date]');
+  let valid = true;
+  inputs.forEach(i => {
+    if (!i.value) { i.style.borderColor = '#e57373'; valid = false; }
+    else i.style.borderColor = '';
+  });
+  if (!valid) { alert('Please fill in the required fields.'); return; }
+
+  const nights = Math.round((new Date(co) - new Date(ci)) / (1000*60*60*24));
+  const dogs = parseInt(document.getElementById('cabin-dogs').value) || 0;
+  const subtotal = nights * NIGHTLY;
+  const petFee = dogs * PET_FEE;
+  const total = subtotal + petFee;
+  const deposit = Math.round(total * 0.5);
+
+  const bookingData = {
+    property: 'The Ireland Lake House',
+    checkin: ci,
+    checkout: co,
+    nights: nights.toString(),
+    guests: document.getElementById('cabin-guests').value,
+    dogs: dogs.toString(),
+    total: total.toString(),
+    amount: deposit.toString(),
+  };
+
+  form.querySelectorAll('input[type=text]').forEach(el => {
+    if (el.placeholder === 'Jane') bookingData.firstName = el.value;
+    if (el.placeholder === 'Smith') bookingData.lastName = el.value;
+  });
+  form.querySelectorAll('input[type=email]').forEach(el => { bookingData.email = el.value; });
+  form.querySelectorAll('input[type=tel]').forEach(el => { bookingData.phone = el.value; });
+  form.querySelectorAll('textarea').forEach(el => { bookingData.message = el.value; });
+
+  await initStripePayment(deposit.toString(), bookingData);
+}
+</script>
+
+</body>
+</html>
